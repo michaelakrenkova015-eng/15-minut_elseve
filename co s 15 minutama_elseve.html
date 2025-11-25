@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elseve Hyaluron Pure - 15 Minut</title>
+    <style>
+        /*
+        * Elseve Hyaluron Pure barevné schéma z obrázku:
+        * --primary-purple: Světle fialová/levandulová (barva lahvičky)
+        * --accent-teal: Tyrkysová/akvamarínová (barva uzávěru)
+        * --text-color-dark: Tmavá barva pro nadpisy/text
+        * --text-color-light: Bílá nebo velmi světle šedá pro kontrast
+        * --highlight-color: Lehce světlejší odstín primary-purple pro odpočet/interakce
+        */
+        :root {
+            --primary-purple: #DCD0E6; /* Světlá levandulová z lahvičky */
+            --accent-teal: #00BFB3;   /* Tyrkysová z uzávěru */
+            --text-color-dark: #333333; /* Tmavě šedá pro čitelnost */
+            --text-color-light: #FFFFFF; /* Bílá */
+            --highlight-color: #EAE2F0; /* Lehce světlejší fialová pro boxy */
+            --border-color: #A38CB3; /* Tmavší fialová pro okraje */
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--primary-purple); /* Pozadí v barvě lahvičky */
+            color: var(--text-color-dark);
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        /* Nadpis a odpočet */
+        h1 {
+            color: var(--text-color-dark); /* Tmavší text pro nadpis */
+            font-size: 2.5em;
+            margin-bottom: 0.5em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        p {
+            color: var(--text-color-dark);
+            margin-bottom: 30px;
+        }
+
+        #countdown {
+            font-size: 4em;
+            font-weight: bold;
+            color: var(--accent-teal); /* Odpočet v tyrkysové barvě uzávěru */
+            background-color: var(--text-color-light); /* Bílé pozadí pro odpočet */
+            padding: 15px 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Sekce s možnostmi */
+        .options-section {
+            margin-top: 30px;
+            text-align: left;
+            width: 100%;
+        }
+
+        h2 {
+            color: var(--text-color-dark);
+            font-size: 1.8em;
+            border-bottom: 2px solid var(--accent-teal); /* Podtržení v tyrkysové */
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .option-item {
+            background-color: var(--highlight-color); /* Lehce světlejší fialová */
+            border: 2px solid var(--border-color); /* Tmavší fialový okraj */
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            color: var(--text-color-dark);
+        }
+
+        .option-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 191, 179, 0.4); /* Stín v barvě uzávěru */
+        }
+
+        .option-item strong {
+            display: block;
+            font-size: 1.2em;
+            margin-bottom: 5px;
+            color: var(--accent-teal); /* Text v tyrkysové */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Elseve Hyaluron Pure</h1>
+        <p>Čas je cenný. Stejně jako tvé vlasy. Dopřej si 15 minut pro sebe!</p>
+
+        <div id="countdown">15:00</div>
+
+        <div class="options-section">
+            <h2>Co stihneš za 15 minut?</h2>
+
+            <div class="option-item" onclick="alert('Vybráno: Nakopnout myšlení. Zkus 10 minut řešit sudoku a 5 minut se protáhnout!')">
+                <strong>1. Nakopnout myšlení (logika)</strong>
+                <p>Stimuluj mozek rychlým řešením hádanky, čtením odborného článku nebo brainstormingem.</p>
+            </div>
+
+            <div class="option-item" onclick="alert('Vybráno: Hodit se do klidu. Zkus 10 minut mindfulness meditaci a 5 minut hluboké dýchání.')">
+                <strong>2. Hodit se do klidu (mindfulness)</strong>
+                <p>Zavři oči, poslouchej relaxační hudbu, nebo se věnuj krátké řízené meditaci.</p>
+            </div>
+
+            <div class="option-item" onclick="alert('Vybráno: Vyřídit resty. Zkus vyčistit doručenou poštu, nebo si sepsat 3 nejdůležitější úkoly na zítra.')">
+                <strong>3. Vyřídit resty (to do list)</strong>
+                <p>Rychle odpověz na 3 nejdůležitější e-maily nebo uspořádej a seřaď si svůj zítřejší plán.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const startingMinutes = 15;
+        let time = startingMinutes * 60;
+        const countdownEl = document.getElementById('countdown');
+
+        function updateCountdown() {
+            const minutes = Math.floor(time / 60);
+            let seconds = time % 60;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            countdownEl.innerHTML = `${minutes}:${seconds}`;
+
+            if (time <= 0) {
+                clearInterval(countdownInterval);
+                countdownEl.innerHTML = "Čas vypršel!";
+                countdownEl.style.color = '#CC3333'; // Červená pro upozornění
+                return;
+            }
+
+            time--;
+        }
+
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+
+</body>
+</html>
